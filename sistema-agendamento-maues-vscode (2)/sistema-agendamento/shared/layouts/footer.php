@@ -1,0 +1,1 @@
+<footer class="footer"><div><strong>Agenda Esportiva Maués</strong><p>Organização e acesso aos espaços esportivos do município.</p></div><small>Projeto acadêmico · <?= date('Y') ?></small></footer><script src="/js/app.js"></script></body></html>

@@ -1,0 +1,2 @@
+<?php
+class RelatorioController { public static function index(): void { Auth::requireAdmin();$db=Database::connection();$porStatus=$db->query('SELECT status,COUNT(*) total FROM reservas GROUP BY status')->fetchAll();$maisUsados=$db->query("SELECT e.nome,COUNT(r.id) total FROM espacos e LEFT JOIN reservas r ON r.espaco_id=e.id AND r.status='aprovada' GROUP BY e.id ORDER BY total DESC,e.nome LIMIT 10")->fetchAll();render('relatorios.views.index',['porStatus'=>$porStatus,'maisUsados'=>$maisUsados]);} }

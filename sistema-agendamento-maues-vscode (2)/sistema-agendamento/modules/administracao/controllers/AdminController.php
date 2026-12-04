@@ -1,0 +1,2 @@
+<?php
+class AdminController { public static function dashboard(): void { Auth::requireAdmin();$db=Database::connection();$stats=['pendentes'=>(int)$db->query("SELECT COUNT(*) FROM reservas WHERE status='pendente'")->fetchColumn(),'aprovadas'=>(int)$db->query("SELECT COUNT(*) FROM reservas WHERE status='aprovada'")->fetchColumn(),'espacos'=>(int)$db->query('SELECT COUNT(*) FROM espacos WHERE ativo=1')->fetchColumn(),'usuarios'=>(int)$db->query("SELECT COUNT(*) FROM usuarios WHERE tipo='cidadao'")->fetchColumn()];render('administracao.views.dashboard',['stats'=>$stats]);} }
